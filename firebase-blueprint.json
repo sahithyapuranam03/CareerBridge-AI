@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student profile containing academic background, skills, interests, and career goals.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "education": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "skills": {
+          "type": "array"
+        },
+        "interests": {
+          "type": "array"
+        },
+        "careerGoal": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "targetRole": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "education", "skills", "interests", "careerGoal", "targetRole", "createdAt", "updatedAt"]
+    },
+    "CareerAnalysis": {
+      "title": "CareerAnalysis",
+      "description": "Saved Gemini AI career compatibility, skill gap analysis, learning roadmap, and project recommendations.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "recommendations": {
+          "type": "array"
+        },
+        "skillGaps": {
+          "type": "array"
+        },
+        "roadmap": {
+          "type": "array"
+        },
+        "projects": {
+          "type": "array"
+        },
+        "completedStepIds": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "targetRole", "summary", "recommendations", "skillGaps", "roadmap", "projects", "completedStepIds", "createdAt", "updatedAt"]
+    },
+    "ResumeReview": {
+      "title": "ResumeReview",
+      "description": "Saved Gemini AI resume evaluation and keyword gap feedback.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "overallSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "readinessScore": {
+          "type": "number"
+        },
+        "strengths": {
+          "type": "array"
+        },
+        "missingKeywords": {
+          "type": "array"
+        },
+        "improvements": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "targetRole", "fileName", "overallSummary", "readinessScore", "strengths", "missingKeywords", "improvements", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile documents indexed by Firebase Auth UID."
+    },
+    "/users/{userId}/analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/CareerAnalysis" },
+      "description": "User-owned Gemini career analysis, skill gap, roadmap, and project snapshots."
+    },
+    "/users/{userId}/resumeReviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ResumeReview" },
+      "description": "User-owned AI resume analysis reports."
+    }
+  }
+}

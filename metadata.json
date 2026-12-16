@@ -1,0 +1,6 @@
+{
+  "name": "CareerBridge AI",
+  "description": "Intelligent Career Guidance and Skill Gap Analysis platform helping college students map skills, discover career paths, analyze resumes, and build personalized learning roadmaps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
